@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title th:text="${title} + ' | Finanças da casa'">Finanças da casa</title>
+ <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+ <link rel="stylesheet" th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}">
+ <link rel="stylesheet" th:href="@{/css/app.css}">
+ <script defer th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
+ <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+ <a href="#conteudo" class="visually-hidden-focusable skip-link">Ir para o conteúdo</a>
+ <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="navigation" aria-labelledby="navigation-title">
+  <div class="brand"><span class="brand-icon"><i class="bi bi-house-heart" aria-hidden="true"></i></span><div><strong id="navigation-title">Finanças da casa</strong><small>Controle descomplicado</small></div><button type="button" class="btn-close d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#navigation" aria-label="Fechar menu"></button></div>
+  <div class="nav-label">SEU DIA A DIA</div>
+  <nav aria-label="Navegação principal"><a th:each="module : ${modules}" th:href="@{'/' + ${module.path}}" th:classappend="${current != null and current.path == module.path} ? 'active'" th:attr="aria-current=${current != null and current.path == module.path} ? 'page' : null"><i class="bi" th:classappend="'bi-' + ${module.icon}" aria-hidden="true"></i><span th:text="${module.title}"></span></a></nav>
+  <div class="sidebar-footer"><span class="local-dot"></span> Seu espaço financeiro local<small>Valores em reais · Brasil</small></div>
+ </aside>
+ <div class="workspace">
+  <header class="topbar"><div class="d-flex align-items-center gap-3"><button class="btn menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#navigation" aria-controls="navigation" aria-label="Abrir menu"><i class="bi bi-list"></i></button><span>Organização hoje. Tranquilidade amanhã.</span></div><span class="local-badge"><i class="bi bi-shield-check" aria-hidden="true"></i> Uso local</span></header>
+  <main id="conteudo" tabindex="-1"><div th:if="${success}" class="alert alert-success" role="status" th:text="${success}"></div><div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div><th:block th:replace="${content}"/></main>
+  <footer class="page-footer">Finanças da casa <span>Controle financeiro · Fase 6</span></footer>
+ </div>
+</body>
+</html>

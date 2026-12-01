@@ -1,0 +1,1 @@
+<!DOCTYPE html><html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><body><div th:fragment="errors" th:if="${#fields.hasErrors('*')}" class="alert alert-danger" role="alert"><strong>Confira os dados antes de continuar.</strong><ul class="mb-0"><li th:each="error : ${#fields.errors('*')}" th:text="${error}"></li></ul></div></body></html>

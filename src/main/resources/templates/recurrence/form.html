@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout('Cadastro de recorrência', ~{::section})}"><body><section>
+<div class="page-heading"><div><div class="eyebrow">ROTINA FINANCEIRA</div><h1 th:text="${id==null} ? 'Nova recorrência' : 'Editar recorrência'"></h1><p>Gera previsões por competência, sem movimentar o saldo.</p></div></div>
+<form class="surface" method="post" th:action="${id==null} ? @{/recorrencias} : @{/recorrencias/{id}(id=${id})}" th:object="${form}">
+<div th:replace="~{fragments/forms :: errors}"></div><input type="hidden" th:field="*{operationId}"><input type="hidden" th:field="*{version}">
+<p class="alert alert-info">Ocorrências já geradas ficam intactas, inclusive as futuras. Para corrigir uma previsão existente, edite o lançamento individualmente. Tipo, início e intervalo ficam fixos após o cadastro.</p>
+<div class="row g-3">
+<div class="col-md-4"><label class="form-label" for="kind">Tipo</label><select class="form-select" th:field="*{kind}" th:disabled="${id!=null}"><option th:each="k : ${kinds}" th:value="${k}" th:text="${k.label}"></option></select><input th:if="${id!=null}" type="hidden" name="kind" th:value="${form.kind}"></div>
+<div class="col-md-8"><label class="form-label" for="description">Descrição</label><input class="form-control" th:field="*{description}" maxlength="160" required></div>
+<div class="col-md-4"><label class="form-label" for="amount">Valor previsto (R$)</label><input class="form-control" type="number" step="0.01" min="0.01" th:field="*{amount}" required></div>
+<div class="col-md-4"><label class="form-label" for="categoryId">Categoria do mesmo tipo</label><select class="form-select" th:field="*{categoryId}" required><option value="">Selecione</option><option th:each="c : ${categories}" th:value="${c.id}" th:disabled="${!c.active}" th:text="${c.kind.label}+' · '+${c.name}"></option></select></div>
+<div class="col-md-4"><label class="form-label" for="accountId">Conta</label><select class="form-select" th:field="*{accountId}" required><option value="">Selecione</option><option th:each="a : ${accounts}" th:value="${a.id}" th:disabled="${!a.active}" th:text="${a.name}"></option></select></div>
+<div class="col-md-4"><label class="form-label" for="startMonth">Competência inicial</label><input class="form-control" type="month" th:field="*{startMonth}" th:readonly="${id!=null}" required></div>
+<div class="col-md-4"><label class="form-label" for="endMonth">Competência final (opcional)</label><input class="form-control" type="month" th:field="*{endMonth}"></div>
+<div class="col-md-4"><label class="form-label" for="intervalMonths">Intervalo em meses</label><input class="form-control" type="number" min="1" max="12" th:field="*{intervalMonths}" th:readonly="${id!=null}" required><small>1 = mensal · 3 = trimestral · 12 = anual</small></div>
+<div class="col-md-4"><label class="form-label" for="dueDay">Dia de vencimento/recebimento</label><input class="form-control" type="number" min="1" max="31" th:field="*{dueDay}" required></div>
+<div class="col-md-4"><label class="form-label" for="paymentMethod">Forma de pagamento</label><select class="form-select" th:field="*{paymentMethod}"><option th:each="p : ${paymentMethods}" th:value="${p}" th:text="${p.label}"></option></select></div>
+</div><div class="mt-4 d-flex gap-2"><button class="btn btn-success">Salvar e gerar previsões</button><a class="btn btn-outline-secondary" th:href="@{/recorrencias}">Voltar</a></div>
+</form></section></body></html>

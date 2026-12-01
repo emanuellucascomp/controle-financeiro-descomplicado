@@ -1,0 +1,9 @@
+target
+.git
+.env
+.env.*
+backups
+.cache
+.tools
+.idea
+.vscode

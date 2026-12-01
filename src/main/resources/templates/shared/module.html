@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(${current.title}, ~{::section})}"><body><section>
+ <div class="page-heading"><div><div class="eyebrow">FINANÇAS DA CASA</div><h1 th:text="${current.title}"></h1><p th:text="${current.description}"></p></div><span class="phase-badge" th:text="'Previsto para a Fase ' + ${current.phase}"></span></div>
+ <article class="surface empty-state"><span class="feature-icon"><i class="bi" th:classappend="'bi-' + ${current.icon}" aria-hidden="true"></i></span><h2>Um próximo passo na sua organização</h2><p>Esta funcionalidade será construída em uma próxima fase.<br>A estrutura de navegação já está preparada para recebê-la.</p><a th:href="@{/dashboard}" class="btn btn-success">Voltar ao dashboard</a></article>
+</section></body></html>

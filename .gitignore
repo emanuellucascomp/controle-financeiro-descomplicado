@@ -1,0 +1,14 @@
+/target/
+/.env
+/.env.*
+!/.env.example
+/backups/
+/.cache/
+/.tools/
+*.dump
+*.backup
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
